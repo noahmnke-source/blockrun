@@ -411,7 +411,7 @@ function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 function dateLabel(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';}
 
 /* --- Anonymes Test-Tracking (Google Apps Script -> Google-Tabelle) --- */
-const TRACK_URL=window.BR_TRACK_URL||'';
+const TRACK_URL=window.BR_TRACK_URL||'https://script.google.com/macros/s/AKfycby3U6_t4p1aGo6_qVjjv1j7ZVorXXcbCOP5NZ1fT_I-uXHcdsKAGPBcUCEHmaTR1BfgcA/exec';
 const TRACK_V='p1';
 const TR={q:[],pid:null,sid:Math.random().toString(36).slice(2,10),dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'};
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);}

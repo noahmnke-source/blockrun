@@ -3,13 +3,14 @@
  * Jedes Event aus dem Spiel landet als eine Zeile im Tab "Events".
  * Die Tabs "Spieler" und "Auswertung" rechnen daraus automatisch.
  */
+var SHEET_ID = '147Tgl8t3E4VRB9RQBxzSJb5u9nBPRc1N7DoTiv_SsUA';
 var MAX_EVENTS = 50;
 
 function doPost(e) {
   var lock = LockService.getScriptLock();
   lock.waitLock(10000);
   try {
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Events');
+    var sheet = SpreadsheetApp.openById(SHEET_ID).getSheetByName('Events');
     var data = JSON.parse(e.postData.contents);
     var list = (Array.isArray(data) ? data : [data]).slice(0, MAX_EVENTS);
     var rows = list.map(function (x) {
