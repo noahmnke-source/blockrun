@@ -411,7 +411,11 @@ function todayKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 function dateLabel(){const d=new Date();return String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0')+'.';}
 
 /* --- Anonymes Test-Tracking (Google Apps Script -> Google-Tabelle) --- */
-const TRACK_URL=window.BR_TRACK_URL||'https://script.google.com/macros/s/AKfycby3U6_t4p1aGo6_qVjjv1j7ZVorXXcbCOP5NZ1fT_I-uXHcdsKAGPBcUCEHmaTR1BfgcA/exec';
+// Eigene Geräte ausschließen: Link einmal mit ?notrack öffnen (mit ?track wieder einschalten)
+try{const qs=new URLSearchParams(location.search);
+  if(qs.has('notrack')||qs.has('track')){store.set('br_notrack',qs.has('notrack'));history.replaceState(null,'',location.pathname);}}catch(e){}
+const NOTRACK=store.get('br_notrack',false)===true;
+const TRACK_URL=NOTRACK?'':(window.BR_TRACK_URL||'https://script.google.com/macros/s/AKfycby3U6_t4p1aGo6_qVjjv1j7ZVorXXcbCOP5NZ1fT_I-uXHcdsKAGPBcUCEHmaTR1BfgcA/exec');
 const TRACK_V='p1';
 const TR={q:[],pid:null,sid:Math.random().toString(36).slice(2,10),dev:/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'mobile':'desktop'};
 function rid(){return Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);}
@@ -723,6 +727,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());
 
 buildBoard();refreshStart();layout();
 if(TRACK_URL)$('trackNote').style.display='';
+if(NOTRACK){$('trackNote').textContent='Statistik ist auf diesem Gerät ausgeschaltet.';$('trackNote').style.display='';}
 try{if(/^https?:/.test(location.protocol)&&!matchMedia('(display-mode: standalone)').matches&&!navigator.standalone)$('homeHint').style.display='';}catch(e){}
 track('open');
 window.BRUI={get S(){return S;},startRun,doPlace,layout,flush,get queue(){return TR.q;}};
